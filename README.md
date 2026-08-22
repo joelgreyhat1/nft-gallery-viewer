@@ -4,7 +4,7 @@ A web3 dApp that displays all NFTs owned by any Ethereum wallet, either by conne
 
 ## Live Demo
 
-🔗 [nft-gallery-viewer.vercel.app](https://your-vercel-url.vercel.app) 
+🔗 [nft-gallery-viewer.vercel.app](https://nft-gallery-viewer.vercel.app) 
 
 ## Features
 
@@ -51,6 +51,19 @@ A web3 dApp that displays all NFTs owned by any Ethereum wallet, either by conne
 
 - [MetaMask](https://metamask.io/) browser extension (only needed for the "Connect Wallet" option — manual address input works without it)
 - An Ethereum mainnet address that holds NFTs, to see results in the gallery
+
+## Possible Warning Flags
+Ignore warnings when trying to connect to Metamask wallet. 
+
+## Dependencies
+
+| Package | Purpose |
+|---|---|
+| next | React framework (App Router) |
+| react / react-dom | UI library |
+| ethers | Wallet connection & address validation |
+| alchemy-sdk | Fetching NFT ownership data |
+| tailwindcss | Styling |
 
 ## Notes
 
