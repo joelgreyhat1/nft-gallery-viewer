@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# NFT Gallery Viewer
 
-## Getting Started
+A web3 dApp that displays all NFTs owned by any Ethereum wallet, either by connecting MetaMask or entering an address manually. Built by Joel Odum.
 
-First, run the development server:
+## Live Demo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🔗 [nft-gallery-viewer.vercel.app](https://your-vercel-url.vercel.app) 
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- Connect a MetaMask wallet to view its NFTs
+- Or enter any Ethereum address manually (with address validation)
+- Displays NFT image, name, and collection name in a responsive grid
+- Handles wallets with no NFTs, invalid addresses, and failed fetches gracefully
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- [Next.js](https://nextjs.org/) (App Router)
+- [ethers.js](https://docs.ethers.org/) for wallet connection and address validation
+- [Alchemy SDK](https://docs.alchemy.com/reference/alchemy-sdk-quickstart) for fetching NFT data
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- Ethereum Mainnet
+- Deployed on [Vercel](https://vercel.com/)
 
-To learn more about Next.js, take a look at the following resources:
+## Running Locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/joelgreyhat1/nft-gallery-viewer.git
+   cd nft-gallery-viewer
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. Create a `.env.local` file in the root directory and add your Alchemy mainnet API key:
+   ```
+   NEXT_PUBLIC_ALCHEMY_MAINNET_KEY=your_alchemy_key_here
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Requirements to Use
+
+- [MetaMask](https://metamask.io/) browser extension (only needed for the "Connect Wallet" option — manual address input works without it)
+- An Ethereum mainnet address that holds NFTs, to see results in the gallery
+
+## Notes
+
+- This project reads real Ethereum mainnet data — no test tokens involved, only live NFT metadata.
+- NFT images and metadata are fetched and cached via Alchemy's NFT API rather than being read directly from contract calls, for speed and reliability.
+- Don't have NFTs to test with? Try a known public wallet address to see the gallery populate.
+
+## License
+
+MIT
